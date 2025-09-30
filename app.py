@@ -52,17 +52,18 @@ def run_generation():
 
     # Decide which generator to use
     def make_one(stage: str):
-        # available functions in tool:
-        #   - generate_scenario(stage, subject=None, grade=None, style="bullets", length="short")
-        #   - expand_scenario(text, length="short", style="bullets")
-        #   - expand_roleplay_scenario(text, length="short")
-        base = tool.generate_scenario(stage=stage, subject=subject or None, grade=grade or None,
-                                      style=style, length=length)
+        # Only pass the args your function supports
+        base = tool.generate_scenario(stage, subject or None, grade or None)
+
+        # Expansions still work with style and length
         if roleplay:
-            expanded = tool.expand_roleplay_scenario(base, length=length)
+            expanded = tool.expand_roleplay_scenario(base, length)
         else:
-            expanded = tool.expand_scenario(base, length=length, style=style)
+            expanded = tool.expand_scenario(base, length, style)
+
         return base, expanded
+
+
 
     if not rubric_only:
         for stage in ["Current", "Gap", "Future"]:
